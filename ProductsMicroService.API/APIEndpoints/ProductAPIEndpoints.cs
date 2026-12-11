@@ -34,6 +34,38 @@ namespace ProductsMicroService.API.APIEndpoints
                 return Results.Ok(products);
             });
 
+            //POST /api/products
+            app.MapPost("/api/products", async (IProductsService productsService, ProductAddRequest productAddRequest) =>
+            {
+
+                var addedProductResponse = await productsService.AddProduct(productAddRequest);
+                if (addedProductResponse != null)
+                    return Results.Created($"/api/products/search/product-id/{addedProductResponse.ProductID}", addedProductResponse);
+                else
+                    return Results.Problem("Error in adding product");
+            });
+
+            //PUT /api/products
+            app.MapPut("/api/products", async (IProductsService productsService, ProductUpdateRequest productUpdateRequest) =>
+            {
+                var updatedProductResponse = await productsService.UpdateProduct(productUpdateRequest);
+                if (updatedProductResponse != null)
+                    return Results.Ok(updatedProductResponse);
+                else
+                    return Results.Problem("Error in updating product");
+            });
+
+
+            //DELETE /api/products/xxxxxxxxxxxxxxxxxxx
+            app.MapDelete("/api/products/{ProductID:guid}", async (IProductsService productsService, Guid ProductID) =>
+            {
+                bool isDeleted = await productsService.DeleteProduct(ProductID);
+                if (isDeleted)
+                    return Results.Ok(true);
+                else
+                    return Results.Problem("Error in deleting product");
+            });
+
 
             return app;
         }
