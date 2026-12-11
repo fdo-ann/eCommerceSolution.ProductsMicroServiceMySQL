@@ -1,5 +1,6 @@
 using BusinessLogicLayer;
 using DataAccessLayer;
+using ProductsMicroService.API.APIEndpoints;
 using ProductsMicroService.API.Middleware;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,7 +19,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
-
+app.MapProductsAPIEndpoints();
 //app.MapGet("/", () => "Hello World!");
 
 app.Run();
